@@ -93,12 +93,24 @@ router.post("/login", async (req, res)=>{
             }
         );
 
+        //save token in cookie
+        res.cookie("token", token,{
+            httpOnly : true,
+            maxAge: 2*60*60*1000, //2hours
+            sameSite:"lax"
+        });
             //send token
             res.json({
                 message:"Login Successful",
-                token
+            });
+            router.post("/logout", (req,res)=>{
+                res.clearCookie("token");
+                res.json({
+                    message : "Logged out Successfully"
+                });
             });
 
+        
     }catch(error){
      res.status(500).json({
         message:error.message

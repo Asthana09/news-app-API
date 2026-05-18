@@ -8,28 +8,26 @@ function Dashboard(){
     const [query, setQuery] = useState("");
     const [news, setNews] = useState([]);
     const [source, setSource] = useState("")
-    //add navigation
-    const navigate = useNavigate();
 
+
+    //***** add navigation *******
+    const navigate = useNavigate();
     //Protect Route 
     useEffect(()=>{
-     const token = localStorage. getItem("token");
-
-     if(!token){
-        navigate("/")
-     }
-}, [navigate]);
+        const checkAuth = async ()=>{
+            try{
+                await API.get("/test");
+            } catch{
+                navigate("/");
+            }
+        }; 
+        checkAuth();
+   }, [navigate]);
 
     // Temp Fake Data
     const searchNews = async()=>{
         try{
-           const token = localStorage.getItem("token");
-           
-           const res = await API.get(`/news/${query}`,{
-            headers:{
-                Authorization:token
-            }
-           });
+           const res= await API.get (`/news/${query}`);
                console.log(res.data); 
 
            setSource(res.data.source);
@@ -41,8 +39,8 @@ function Dashboard(){
     };
 
     //Logout
-    const handleLogout =()=>{
-       localStorage.removeItem("token");
+    const handleLogout =async ()=>{
+        await API.post("/auth/logout");
        navigate("/");
     };
 
@@ -51,7 +49,6 @@ function Dashboard(){
 
        <div style={{textAlign:"center", marginTop:"50px"}}>
         <h2>Search News</h2>
-        
 
         <button 
          style={{

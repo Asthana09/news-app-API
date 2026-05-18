@@ -4,6 +4,8 @@ import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
+import cookieParser from "cookie-parser";
+
 import authRoutes from "./routes/authRoutes.js";
 import testRoutes from "./routes/testRoutes.js";
 import newsRoutes from "./routes/newsRoutes.js";
@@ -17,10 +19,13 @@ const app = express();
 
 //3rd
 //allows frontend and backend to communicate when running on different ports
-app.use(cors());
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials : true
+}));
 //midleware setup -> telling express - before reaching API , run these functions first
 app.use(express.json());    //this middleware converts incoming JSON data into js object format 
-
+app.use(cookieParser());
 
 
 

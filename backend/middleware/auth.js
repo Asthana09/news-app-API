@@ -9,7 +9,7 @@ import jwt from "jsonwebtoken";
 
 const auth =(req, res, next)=>{
     try{
-        const token = req.headers.authorization;
+        const token = req.cookies.token;
          
         if(!token){
             return res.status(401).json({

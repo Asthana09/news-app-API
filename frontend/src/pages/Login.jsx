@@ -1,13 +1,13 @@
-import { useState } from "react";
-import API from "../api/api"; 
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";     //usestate let the component store and update data 
+import API from "../api/api";        // use to communicate with backend 
+import { useNavigate } from "react-router-dom";  // use to change the path in the frontend 
 
 
 
-function Login(){
+function Login(){               // react component-named login
 
-    const[email, setEmail] = useState("");
-    const[password, setPassword] = useState("");
+    const[email, setEmail] = useState("");      // create state variable named email    
+    const[password, setPassword] = useState("");    //
     //add navigate
     const navigate = useNavigate();
 
@@ -18,19 +18,20 @@ function Login(){
                 email,
                 password
             });
-
-
-            //save token
-            localStorage.setItem("token", res.data.token);
+            // //save token
+            // // here localstorage is web browser feature store the token send by backend to stay logged in 
+            // localStorage.setItem("token", res.data.token); //res.data.token-> jwt token returned by backend after a successful login
 
             alert("Login Sucsessful");
 
             navigate("/dashboard");
 
         }catch(err){
+            console.log(err.response?.data || err.message);
             alert("Login failed");
         }
     };
+    
 
     return(
         
